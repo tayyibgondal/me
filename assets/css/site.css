@@ -1,3 +1,5 @@
+@import url("scene.css");
+
 :root {
   --font: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
   --text: #1a1a1a;
@@ -6,7 +8,7 @@
   --border: #dddddd;
   --link: #1a4f9c;
   --link-hover: #b3261e;
-  --page: 820px;
+  --page: 844px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,8 +39,17 @@ a { color: var(--link); text-decoration: none; }
 a:hover { color: var(--link-hover); text-decoration: underline; }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
+/* Scenery behind the white page; the moving parts are in scene.css and scene.js */
+body { padding-bottom: 150px; background: linear-gradient(var(--sky-top, #49b8f0), var(--sky-mid, #a9e2f7) 42%, var(--sky-low, #ffe9c9) 72%) fixed; }
+
 /* Page frame */
-.site-shell { max-width: var(--page); margin: 0 auto; padding: 40px 20px 48px; }
+.site-shell {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 40px 32px 48px;
+  background: var(--bg);
+}
+@media (max-width: 600px) { .site-shell { padding: 28px 20px 36px; } }
 .site-header { margin-bottom: 14px; }
 .site-header p { margin: 0; color: var(--muted); }
 .site-brand, .site-brand:hover {
@@ -160,13 +171,11 @@ html { overflow-x: clip; } /* the page shake must not create a sideways scrollba
 .sound-button.played .sound-bubble { visibility: hidden; animation: none; }
 .sound-button.playing .sound-stop { visibility: visible; }
 
-.sound-credit { display: none; margin-top: 16px; color: var(--muted); font-weight: 400; }
 
 @keyframes sound-bounce { to { transform: translateY(-7px); } }
 
 @media (min-width: 1120px) {
-  .sound-button { top: 150px; bottom: auto; width: 130px; right: calc((100vw - var(--page)) / 4 - 65px); }
-  .sound-credit { display: block; }
+  .sound-button { top: 150px; bottom: auto; width: 130px; right: max(6px, min((100vw - var(--page)) / 4 - 65px, (100vw - var(--page)) / 2 - 212px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sound-bubble { animation: none; }

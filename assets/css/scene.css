@@ -1,0 +1,141 @@
+/* Animated meadow. Built by assets/js/scene.js, purely decorative. */
+.scene {
+  --gutter: calc((100vw - var(--page)) / 2);
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scene > * { position: absolute; }
+.scene svg { display: block; overflow: visible; }
+
+/* --sun, --moon (height, 0 = horizon, 1 = highest) and --dark (0-1) follow the visitor's clock */
+.scene-sun, .scene-moon { left: calc(var(--gutter) / 2 - 55px); width: 110px; height: 110px; border-radius: 50%; }
+.scene-sun {
+  top: calc(54vh - 49vh * var(--sun, 0.9));
+  background: radial-gradient(circle, #fffbe0 calc(45% * var(--sun-glow, 0.9)), #ffd84a 68%, #ffb02e);
+}
+.scene-sun::before { /* glow: wide and bright at midday, small and orange near the horizon */
+  content: '';
+  position: absolute;
+  inset: calc(-40px - 130px * var(--sun-glow, 0.9));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 150, 0.95) 15%, rgba(255, 205, 100, 0.35) 45%, transparent 70%);
+  opacity: calc(0.45 + 0.5 * var(--sun-glow, 0.9));
+  z-index: -1;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+.scene-moon {
+  top: calc(36vh - 29vh * var(--moon, 0));
+  opacity: calc(var(--dark, 0) * 2.5 - 1.2);
+  width: 84px;
+  height: 84px;
+  background:
+    radial-gradient(circle at 34% 36%, #d9dcef 0 9%, transparent 10%),
+    radial-gradient(circle at 64% 58%, #d9dcef 0 13%, transparent 14%),
+    radial-gradient(circle at 42% 74%, #d9dcef 0 6%, transparent 7%),
+    #f7f6ff;
+  box-shadow: 0 0 50px 16px rgba(214, 222, 255, 0.5);
+}
+.scene-dusk { inset: 0; background: #0a1040; opacity: calc(0.52 * var(--dark, 0)); }
+.scene-stars { inset: 0; opacity: calc(var(--dark, 0) * 2 - 1); }
+.star { position: absolute; border-radius: 50%; background: #fff; animation: twinkle 2.6s ease-in-out infinite alternate; }
+.scene-fireflies { inset: 0; display: none; }
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f6ff9a;
+  box-shadow: 0 0 10px 4px rgba(226, 255, 110, 0.65);
+  animation: drift 9s ease-in-out infinite;
+}
+.night .scene-fireflies { display: block; }
+.night .scene-flock, .night .scene-butterfly { display: none; } /* asleep */
+.night .scene-cloud { opacity: 0.3 !important; }
+
+.scene-cloud { left: -260px; width: 220px; animation: cross 55s linear infinite; }
+.scene-flock { left: -260px; width: 240px; animation: cross 30s linear infinite; }
+.scene-flock.back { animation-name: cross-back; }
+.scene-hills { left: 0; bottom: 0; width: 100%; height: 48vh; }
+.scene-hills svg { width: 100%; height: 100%; }
+.scene-tree { transform-origin: bottom center; animation: sway 7s ease-in-out infinite alternate; }
+.scene-deer { bottom: 88px; left: calc(var(--gutter) / 2 - 85px); width: 170px; }
+.scene-rabbit { left: -90px; bottom: 46px; width: 70px; animation: cross 34s linear infinite; }
+.scene-rabbit svg { animation: hop 0.75s cubic-bezier(0.3, 0, 0.7, 1) infinite; }
+.scene-butterfly { width: 34px; animation: flutter 14s ease-in-out infinite; }
+.scene-grass { left: -40px; right: -40px; bottom: -4px; transform-origin: bottom; animation: breeze 4.5s ease-in-out infinite alternate; }
+.scene-grass.back { height: 150px; background: url('../../images/grass-back.svg') bottom center repeat-x; }
+.scene-grass.front { height: 90px; background: url('../../images/grass-front.svg') bottom center repeat-x; animation-duration: 3.4s; }
+
+.wing { transform-box: fill-box; transform-origin: bottom center; animation: flap 0.5s ease-in-out infinite alternate; }
+.flit { transform-box: fill-box; animation: flit 0.28s ease-in-out infinite alternate; }
+.flit.l { transform-origin: right center; }
+.flit.r { transform-origin: left center; }
+.deer-head { transform-origin: 112px 62px; animation: graze 11s ease-in-out infinite; }
+.deer-tail { transform-origin: 34px 66px; animation: wag 1.1s ease-in-out infinite alternate; }
+
+/* Home page ladder, and the rabbit that leaps from it onto the photo */
+.scene-ladder {
+  left: calc(50% + var(--page) / 2 + 12px);
+  bottom: 70px;
+  width: 50px;
+  border: solid #8a5233;
+  border-width: 0 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(#d99a5b 0 5px, #a8683a 5px 8px, transparent 8px 30px);
+}
+.scene-ladder::before { /* platform at the top */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -13px;
+  right: -13px;
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(#d99a5b 50%, #8a5233 50%);
+}
+.climb-layer { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
+.climber { position: absolute; top: 0; left: 0; width: 42px; transform-origin: 50% 96%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
+.climber svg { display: block; overflow: visible; }
+.front-bird { position: absolute; top: 0; left: 0; width: 66px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25)); }
+.front-bird svg { display: block; overflow: visible; }
+@media (max-width: 1269px) { .scene-ladder { display: none; } }
+
+@keyframes glow { to { transform: scale(1.12); } }
+@keyframes twinkle { to { opacity: 0.25; } }
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25% { transform: translate(24px, -22px); opacity: 1; }
+  50% { transform: translate(-8px, -40px); opacity: 0.2; }
+  75% { transform: translate(-28px, -14px); opacity: 1; }
+}
+@keyframes cross { to { transform: translateX(calc(100vw + 520px)); } }
+@keyframes cross-back {
+  from { transform: translateX(calc(100vw + 520px)) scaleX(-1); }
+  to { transform: scaleX(-1); }
+}
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.6deg); } }
+@keyframes breeze { from { transform: skewX(-4deg); } to { transform: skewX(6deg); } }
+@keyframes hop {
+  0%, 100% { transform: translateY(0) rotate(5deg); }
+  45% { transform: translateY(-30px) rotate(-7deg); }
+}
+@keyframes flutter {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  20% { transform: translate(70px, -60px) rotate(14deg); }
+  45% { transform: translate(120px, 15px) rotate(-12deg); }
+  70% { transform: translate(35px, 60px) rotate(10deg); }
+}
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.55); } }
+@keyframes flit { from { transform: scaleX(1); } to { transform: scaleX(0.3); } }
+@keyframes graze { 0%, 30%, 100% { transform: rotate(0); } 45%, 80% { transform: rotate(78deg); } }
+@keyframes wag { to { transform: rotate(-16deg); } }
+
+@media (max-width: 1119px) {
+  .scene-deer, .scene-tree, .scene-butterfly { display: none; } /* no room beside the page */
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .scene { animation: none !important; }
+}
